@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор досрочного погашения кредита онлайн</title>
+<meta name="description" content="Рассчитайте экономию при досрочном погашении кредита: уменьшение срока или платежа, разовый или ежемесячный взнос, сравнение до и после.">
+<style>
+:root{--bg:#F8FAFC;--card:#fff;--blue:#2563EB;--ink:#0F172A;--mute:#526077;--line:#E2E8F0;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:820px;margin:auto;padding:0 16px}
+.logo{display:block;padding-top:14px;font-weight:800;font-size:20px}
+nav{display:flex;gap:22px;overflow-x:auto;white-space:nowrap}
+nav a{padding:10px 0;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;font-size:15px}
+nav a.on{color:var(--blue);border-color:var(--blue);font-weight:600}
+.card{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.07);padding:24px;margin:24px 0}
+h1{font-size:30px;line-height:1.25}h2{font-size:22px;line-height:1.3;margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;font-size:15px}
+input,select{width:100%;margin-top:4px;padding:12px;font:inherit;border:1px solid #CBD5E1;border-radius:8px;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+small{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:4px;font-weight:400}
+.note{background:#FFFBEB;border-left:4px solid #D97706;padding:10px 14px;font-size:15px}
+.total{background:#EFF6FF;border-radius:10px;padding:16px;margin:20px 0}
+.total b{display:block;font-size:36px;color:var(--blue);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+td:last-child,th:last-child{text-align:right}
+button{margin-top:16px;width:100%;padding:14px;font:inherit;font-weight:600;color:#fff;background:var(--blue);border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.ad{min-height:120px;border:1px dashed #CBD5E1;border-radius:12px;display:grid;place-items:center;color:var(--mute);font-size:14px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:600;cursor:pointer}
+footer{color:var(--mute);font-size:14px;padding-bottom:32px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:18px}h1{font-size:25px}.total b{font-size:30px}}
+nav span{padding:10px 0;color:#94A3B8;font-size:15px;border-bottom:3px solid transparent}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Калькулятор досрочного погашения кредита", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ru", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что выгоднее: уменьшить срок или платёж?", "acceptedAnswer": {"@type": "Answer", "text": "При одинаковой сумме досрочного взноса сокращение срока обычно экономит больше процентов. Уменьшение платежа снижает ежемесячную нагрузку и даёт запас на случай падения дохода."}}, {"@type": "Question", "name": "Нужно ли предупреждать банк заранее?", "acceptedAnswer": {"@type": "Answer", "text": "По ст. 11 закона № 353-ФЗ — не менее чем за 30 дней, если договор не устанавливает меньший срок. Потребительский кредит можно вернуть без уведомления в первые 14 дней, целевой — в первые 30 дней. Для ипотеки эти льготные периоды не применяются, проверьте порядок в договоре."}}, {"@type": "Question", "name": "Может ли банк взять комиссию за досрочное погашение?", "acceptedAnswer": {"@type": "Answer", "text": "По потребительским кредитам граждан штраф за досрочный возврат не предусмотрен: проценты платятся только за фактический срок пользования деньгами."}}, {"@type": "Question", "name": "Можно ли вернуть страховку?", "acceptedAnswer": {"@type": "Answer", "text": "При полном досрочном погашении часть премии по страховке, оформленной для обеспечения кредита, можно вернуть по заявлению пропорционально неистёкшему сроку, если не было страхового случая (ч. 12 ст. 11 закона № 353-ФЗ). Условия зависят от даты и вида договора."}}]}]}</script>
+<!-- Яндекс Метрика: вставьте сюда код счётчика -->
+</head>
+<body>
+<header><div class="wrap">
+<span class="logo">Финансы и ЖКХ</span>
+<nav aria-label="Разделы">
+<a href="index.html">Пени ЖКХ</a>
+<a class="on" aria-current="page" href="dosrochnoe-pogashenie.html">Досрочное погашение</a>
+<a href="nalogovyj-vychet.html">Налоговый вычет</a>
+<a href="schetchiki.html">Счётчики ЖКУ</a>
+<a href="alimenty.html">Неустойка по алиментам</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+<section class="card" id="calc">
+<h2>Расчёт досрочного погашения</h2>
+<div class="grid">
+<label>Остаток долга, ₽<input id="sum" inputmode="decimal" value="1000000"></label>
+<label>Ставка, % годовых<input id="rate" inputmode="decimal" value="18"></label>
+<label>Оставшийся срок<input id="term" inputmode="numeric" value="60"></label>
+<label>Единицы срока<select id="unit"><option value="1">месяцы</option><option value="12">годы</option></select></label>
+<label>Дата ближайшего платежа<input type="date" id="date"></label>
+</div>
+<h2 style="margin-top:24px">Досрочный платёж</h2>
+<div class="grid">
+<label>Сумма сверх платежа, ₽<input id="extra" inputmode="decimal" value="200000"></label>
+<label>Тип погашения<select id="freq"><option value="once">Разово</option><option value="month">Ежемесячно</option></select></label>
+<label>Цель<select id="mode"><option value="term">Уменьшить срок кредита</option><option value="pay">Уменьшить ежемесячный платёж</option></select><small>Досрочная сумма вносится в дату ближайшего платежа.</small></label>
+</div>
+<div aria-live="polite">
+<div class="total">Экономия на процентах<b id="save">—</b><span id="effect"></span></div>
+<div class="scroll"><table><thead><tr><th>Показатель</th><th>До</th><th>После</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<button type="button" id="copy">Скопировать расчёт</button>
+<small>Аннуитетный кредит, проценты за месяц равны 1/12 годовой ставки. Банк считает по дням, поэтому суммы в его графике могут немного отличаться.</small>
+</section>
+
+<!-- РСЯ: вставьте сюда код блока -->
+<div class="ad" id="yandex-rtb">Место для рекламы</div>
+
+<article class="card">
+<h1>Калькулятор досрочного погашения кредита онлайн</h1>
+<p>Досрочный взнос уменьшает основной долг, и дальше проценты начисляются на меньшую сумму. Чем раньше внесены деньги, тем заметнее экономия.</p>
+<h2>Что выгоднее: срок или платёж</h2>
+<p>Сокращение срока сохраняет прежний платёж: долг гасится быстрее, переплата меньше. Уменьшение платежа оставляет срок, но освобождает деньги в месячном бюджете.</p>
+<p>Есть и смешанная тактика: уменьшить платёж, а разницу каждый месяц снова вносить досрочно. Если платить в сумме столько же, сколько раньше, и банк не берёт за это комиссию, результат получится почти таким же, как при сокращении срока, а обязательный платёж будет ниже.</p>
+<h2>Пример</h2>
+<p>Остаток 1 000 000 ₽, ставка 18%, срок 60 месяцев, разовый взнос 200 000 ₽ вместе с ближайшим платежом.</p>
+<div class="scroll"><table><tr><th>Вариант</th><th>Платёж</th><th>Срок</th><th>Проценты</th></tr><tr><td>Без досрочного</td><td>25 393 ₽</td><td>60 мес.</td><td>523 606 ₽</td></tr><tr><td>Сокращаем срок</td><td>25 393 ₽</td><td>44 мес.</td><td>296 776 ₽</td></tr><tr><td>Уменьшаем платёж</td><td>20 261 ₽</td><td>60 мес.</td><td>420 816 ₽</td></tr></table></div>
+<h2 style="margin-top:28px">Частые вопросы</h2>
+<details><summary>Что выгоднее: уменьшить срок или платёж?</summary><p>При одинаковой сумме досрочного взноса сокращение срока обычно экономит больше процентов. Уменьшение платежа снижает ежемесячную нагрузку и даёт запас на случай падения дохода.</p></details><details><summary>Нужно ли предупреждать банк заранее?</summary><p>По ст. 11 закона № 353-ФЗ — не менее чем за 30 дней, если договор не устанавливает меньший срок. Потребительский кредит можно вернуть без уведомления в первые 14 дней, целевой — в первые 30 дней. Для ипотеки эти льготные периоды не применяются, проверьте порядок в договоре.</p></details><details><summary>Может ли банк взять комиссию за досрочное погашение?</summary><p>По потребительским кредитам граждан штраф за досрочный возврат не предусмотрен: проценты платятся только за фактический срок пользования деньгами.</p></details><details><summary>Можно ли вернуть страховку?</summary><p>При полном досрочном погашении часть премии по страховке, оформленной для обеспечения кредита, можно вернуть по заявлению пропорционально неистёкшему сроку, если не было страхового случая (ч. 12 ст. 11 закона № 353-ФЗ). Условия зависят от даты и вида договора.</p></details>
+</article>
+<footer>Информация справочная и не является юридической или финансовой консультацией. Актуально на 28 декабря 2026 г.</footer>
+</main>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const money=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2,minimumFractionDigits:2})+' ₽';
+const num=id=>{const s=$(id).value.replace(/\s/g,'').replace(',','.');return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
+let report='';
+const ann=(p,r,n)=>r?p*r/(1-(1+r)**-n):p/n;
+function sim(P,rate,n,X,monthly,mode){
+  const r=rate/1200;let B=P,pay=ann(P,r,n),next=pay,I=0,k=1;
+  for(;k<=n;k++){
+    const i=B*r;I+=i;
+    B-=k===n?B:Math.min(B,pay-i);
+    if(B>.005&&(k===1||monthly)){
+      B-=Math.min(X,B);
+      if(mode==='pay'&&k<n)pay=ann(B,r,n-k);
+    }
+    if(k===1)next=B>.005?pay:0;
+    if(B<=.005)break;
+  }
+  return {n:Math.min(k,n),I,next};
+}
+function endDate(start,n){
+  const [y,m,d]=start.split('-').map(Number);
+  const last=new Date(y,m-1+n,0).getDate();
+  return new Date(y,m-2+n,Math.min(d,last)).toLocaleDateString('ru-RU');
+}
+const t=new Date();t.setMonth(t.getMonth()+1,15);
+$('date').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-15`;
+function calc(){
+  const P=num('sum'),rate=num('rate'),n=num('term')*$('unit').value,X=num('extra'),date=$('date').value;
+  const monthly=$('freq').value==='month',mode=$('mode').value;
+  let err='';
+  if(!(P>0))err='Введите остаток долга.';
+  else if(!(rate>=0&&rate<=200))err='Введите ставку от 0 до 200%.';
+  else if(!(Number.isInteger(n)&&n>=1&&n<=600))err='Срок: целое число месяцев, от 1 до 600.';
+  else if(!(X>=0))err='Введите досрочную сумму (можно 0).';
+  else if(!date)err='Укажите дату платежа.';
+  $('copy').disabled=!!err;
+  if(err){$('save').textContent='—';$('effect').textContent=err;$('rows').innerHTML='';return}
+  const a=sim(P,rate,n,0,false,'term'),b=sim(P,rate,n,X,monthly,mode),base=ann(P,rate/1200,n);
+  const save=Math.max(0,a.I-b.I),cut=a.n-b.n;
+  let effect=b.next===0?`Кредит будет закрыт ближайшим платежом. Срок короче на ${cut} мес.`
+    :mode==='term'?`Срок сократится на ${cut} мес.`
+    :`Следующий платёж уменьшится на ${money(base-b.next)}.`+(monthly?' Дальше он будет снижаться каждый месяц.':'')+(cut?` Срок короче на ${cut} мес.`:'');
+  const rows=[['Обязательный платёж',money(base),money(b.next)],
+    ['Срок, мес.',a.n,b.n],
+    ['Последний платёж',endDate(date,a.n),endDate(date,b.n)],
+    ['Проценты',money(a.I),money(b.I)],
+    ['Всего выплат',money(P+a.I),money(P+b.I)]];
+  $('save').textContent=money(save);$('effect').textContent=effect;
+  $('rows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  report=['Расчёт досрочного погашения кредита',
+    `Остаток долга: ${money(P)}`,`Ставка: ${String(rate).replace('.',',')}% годовых`,`Оставшийся срок: ${n} мес.`,
+    `Ближайший платёж: ${date.split('-').reverse().join('.')}`,
+    `Досрочно: ${money(X)}, ${monthly?'ежемесячно':'разово'}`,`Цель: ${$('mode').selectedOptions[0].text}`,'',
+    ...rows.map(r=>`${r[0]}: было ${r[1]}, станет ${r[2]}`),'',
+    `Экономия на процентах: ${money(save)}`,effect,'Расчёт ориентировочный, точный график уточните в банке.'].join('\n');
+}
+['sum','rate','term','unit','date','extra','freq','mode'].forEach(id=>$(id).addEventListener('input',calc));
+$('copy').addEventListener('click',async()=>{
+  let ok=true;
+  try{await navigator.clipboard.writeText(report)}
+  catch(e){
+    const t=document.createElement('textarea');t.value=report;document.body.append(t);t.select();
+    ok=document.execCommand('copy');t.remove();
+  }
+  $('copy').textContent=ok?'Расчёт скопирован':'Не удалось скопировать';
+  setTimeout(()=>$('copy').textContent='Скопировать расчёт',2000);
+});
+calc();
+})();
+</script>
+</body>
+</html>

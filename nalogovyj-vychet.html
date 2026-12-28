@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор налогового вычета за лечение, обучение и фитнес</title>
+<meta name="description" content="Рассчитайте возврат НДФЛ за лечение, обучение, фитнес и ДМС: лимиты 150 000 и 110 000 рублей, дорогостоящее лечение, документы для ФНС.">
+<style>
+:root{--bg:#F8FAFC;--card:#fff;--blue:#2563EB;--ink:#0F172A;--mute:#526077;--line:#E2E8F0;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:820px;margin:auto;padding:0 16px}
+.logo{display:block;padding-top:14px;font-weight:800;font-size:20px}
+nav{display:flex;gap:22px;overflow-x:auto;white-space:nowrap}
+nav a{padding:10px 0;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;font-size:15px}
+nav a.on{color:var(--blue);border-color:var(--blue);font-weight:600}
+.card{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.07);padding:24px;margin:24px 0}
+h1{font-size:30px;line-height:1.25}h2{font-size:22px;line-height:1.3;margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;font-size:15px}
+input,select{width:100%;margin-top:4px;padding:12px;font:inherit;border:1px solid #CBD5E1;border-radius:8px;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+small{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:4px;font-weight:400}
+.note{background:#FFFBEB;border-left:4px solid #D97706;padding:10px 14px;font-size:15px}
+.total{background:#EFF6FF;border-radius:10px;padding:16px;margin:20px 0}
+.total b{display:block;font-size:36px;color:var(--blue);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+td:last-child,th:last-child{text-align:right}
+button{margin-top:16px;width:100%;padding:14px;font:inherit;font-weight:600;color:#fff;background:var(--blue);border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.ad{min-height:120px;border:1px dashed #CBD5E1;border-radius:12px;display:grid;place-items:center;color:var(--mute);font-size:14px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:600;cursor:pointer}
+footer{color:var(--mute);font-size:14px;padding-bottom:32px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:18px}h1{font-size:25px}.total b{font-size:30px}}
+nav span{padding:10px 0;color:#94A3B8;font-size:15px;border-bottom:3px solid transparent}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Калькулятор социального налогового вычета", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ru", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько денег можно вернуть?", "acceptedAnswer": {"@type": "Answer", "text": "Сумму вычета, умноженную на ставку НДФЛ, но не больше налога, уплаченного за тот же год. При ставке 13% с 150 000 ₽ это 19 500 ₽, за обучение одного ребёнка — до 14 300 ₽."}}, {"@type": "Question", "name": "Переносится ли остаток лимита на следующий год?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Неиспользованная часть социального вычета не переносится."}}, {"@type": "Question", "name": "За какие годы можно подать декларацию?", "acceptedAnswer": {"@type": "Answer", "text": "За три предыдущих года. До конца 2026 года подавайте за 2023 год: для него действуют прежние лимиты 120 000 ₽ и 50 000 ₽ на ребёнка. Этот калькулятор их не применяет."}}, {"@type": "Question", "name": "Можно ли получить вычет за фитнес?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если организация и услуга входят в утверждённый Минспорта перечень за год оплаты. Расходы входят в общий лимит 150 000 ₽."}}]}]}</script>
+<!-- Яндекс Метрика: вставьте сюда код счётчика -->
+</head>
+<body>
+<header><div class="wrap">
+<span class="logo">Финансы и ЖКХ</span>
+<nav aria-label="Разделы">
+<a href="index.html">Пени ЖКХ</a>
+<a href="dosrochnoe-pogashenie.html">Досрочное погашение</a>
+<a class="on" aria-current="page" href="nalogovyj-vychet.html">Налоговый вычет</a>
+<a href="schetchiki.html">Счётчики ЖКУ</a>
+<a href="alimenty.html">Неустойка по алиментам</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+<section class="card" id="calc">
+<h2>Расчёт вычета за 2024–2026 годы</h2>
+<div class="grid">
+<label>Своё лечение и лекарства, ₽<input id="med" inputmode="decimal" value="60000" placeholder="0"><small>Включая лечение супруга, родителей и детей.</small></label>
+<label>Своё обучение, фитнес, ДМС, ₽<input id="edu" inputmode="decimal" value="40000" placeholder="0"></label>
+<label>Дорогостоящее лечение, ₽<input id="exp" inputmode="decimal" value="" placeholder="0"><small>Код услуги «2» в справке клиники.</small></label>
+<label>Уплаченный НДФЛ за год, ₽<input id="ndfl" inputmode="decimal" value="120000" placeholder="0"></label>
+<label>Ставка НДФЛ<select id="rate"><option value="13">13%</option><option value="15">15%</option><option value="18">18%</option><option value="20">20%</option><option value="22">22%</option></select></label>
+</div>
+<h2 style="margin-top:24px">Очное обучение детей</h2>
+<div class="grid" id="kids"><label>Ребёнок 1, ₽<input class="kid" inputmode="decimal" value="90000" placeholder="0"></label></div>
+<button type="button" id="add">Добавить ребёнка</button>
+<div aria-live="polite">
+<div class="total">К возврату из бюджета<b id="back">—</b><span id="info"></span></div>
+<div class="scroll"><table><thead><tr><th>Лимит</th><th>Учтено</th><th>Остаток</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<button type="button" id="copy">Скопировать расчёт</button>
+<small>Оценка по одной выбранной ставке. Если доход лишь немного выше порога прогрессивной шкалы, часть вычета может вернуться по меньшей ставке.</small>
+</section>
+<!-- РСЯ: вставьте сюда код блока -->
+<div class="ad" id="yandex-rtb">Место для рекламы</div>
+<article class="card">
+<h1>Калькулятор налогового вычета за лечение и обучение онлайн</h1>
+<p>Социальный вычет по ст. 219 НК РФ уменьшает облагаемый доход, а излишне удержанный НДФЛ возвращается. Расходы учитываются за год, в котором они оплачены.</p>
+<h2>Таблица лимитов для расходов 2024–2026 годов</h2>
+<div class="scroll"><table>
+<tr><th>Расходы</th><th>Лимит в год</th></tr>
+<tr><td>Лечение, лекарства, своё обучение, фитнес, ДМС вместе</td><td>150 000 ₽</td></tr>
+<tr><td>Обучение ребёнка (на обоих родителей)</td><td>110 000 ₽ на каждого</td></tr>
+<tr><td>Дорогостоящее лечение по перечню</td><td>без лимита</td></tr>
+</table></div>
+<h2 style="margin-top:28px">Документы для ФНС</h2>
+<ul>
+<li>Декларация 3-НДФЛ (удобнее заполнить в личном кабинете налогоплательщика).</li>
+<li>Справка об оплате медицинских услуг (КНД 1151156); для лекарств — рецепт и чеки.</li>
+<li>Справка об оплате образовательных услуг.</li>
+<li>Справка об оплате физкультурно-оздоровительных услуг.</li>
+<li>По ДМС — договор или полис и подтверждение оплаты.</li>
+<li>Документы о родстве, если платили за близких.</li>
+</ul>
+<p>Если организация сама передала сведения в ФНС, вычет можно оформить в упрощённом порядке по предзаполненному заявлению.</p>
+<h2>Частые вопросы</h2>
+<details><summary>Сколько денег можно вернуть?</summary><p>Сумму вычета, умноженную на ставку НДФЛ, но не больше налога, уплаченного за тот же год. При ставке 13% с 150 000 ₽ это 19 500 ₽, за обучение одного ребёнка — до 14 300 ₽.</p></details><details><summary>Переносится ли остаток лимита на следующий год?</summary><p>Нет. Неиспользованная часть социального вычета не переносится.</p></details><details><summary>За какие годы можно подать декларацию?</summary><p>За три предыдущих года. До конца 2026 года подавайте за 2023 год: для него действуют прежние лимиты 120 000 ₽ и 50 000 ₽ на ребёнка. Этот калькулятор их не применяет.</p></details><details><summary>Можно ли получить вычет за фитнес?</summary><p>Да, если организация и услуга входят в утверждённый Минспорта перечень за год оплаты. Расходы входят в общий лимит 150 000 ₽.</p></details>
+</article>
+<footer>Информация справочная и не является юридической или налоговой консультацией. Актуально на 28 декабря 2026 г.</footer>
+</main>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const money=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2,minimumFractionDigits:2})+' ₽';
+const val=el=>{const s=el.value.replace(/\s/g,'').replace(',','.');return s===''?0:/^\d+(\.\d+)?$/.test(s)?+s:NaN};
+let report='';
+function calc(){
+  const [med,edu,exp,ndfl]=['med','edu','exp','ndfl'].map(i=>val($(i)));
+  const kids=[...document.querySelectorAll('.kid')].map(val), rate=+$('rate').value;
+  const bad=[med,edu,exp,ndfl,...kids].some(Number.isNaN);
+  $('copy').disabled=bad;
+  if(bad){$('back').textContent='—';$('info').textContent='Вводите только неотрицательные числа.';$('rows').innerHTML='';return}
+  const own=Math.min(med+edu,150000), used=kids.map(k=>Math.min(k,110000));
+  const ded=own+exp+used.reduce((a,b)=>a+b,0);
+  const full=Math.round(ded*rate)/100, back=Math.min(full,ndfl);
+  const rows=[['Свои расходы (150 000 ₽)',money(own),money(150000-own)],
+    ...used.map((u,i)=>[`Ребёнок ${i+1} (110 000 ₽)`,money(u),money(110000-u)]),
+    ['Дорогостоящее лечение',money(exp),'без лимита']];
+  const info=`Сумма вычета: ${money(ded)}.`+(full>ndfl?` Возврат ограничен уплаченным НДФЛ, по расходам было бы ${money(full)}.`:'');
+  $('back').textContent=money(back);$('info').textContent=info;
+  $('rows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  report=['Расчёт социального налогового вычета (ст. 219 НК РФ)',
+    `Лечение и лекарства: ${money(med)}`,`Обучение, фитнес, ДМС: ${money(edu)}`,`Дорогостоящее лечение: ${money(exp)}`,
+    `Ставка НДФЛ: ${rate}%`,`Уплачено НДФЛ: ${money(ndfl)}`,'',
+    ...rows.map(r=>`${r[0]}: учтено ${r[1]}, остаток ${r[2]}`),'',info,`К возврату: ${money(back)}`].join('\n');
+}
+document.querySelector('main').addEventListener('input',calc);
+$('add').addEventListener('click',()=>{
+  const n=document.querySelectorAll('.kid').length+1;
+  $('kids').insertAdjacentHTML('beforeend',`<label>Ребёнок ${n}, ₽<input class="kid" inputmode="decimal" placeholder="0"></label>`);
+  calc();
+});
+$('copy').addEventListener('click',async()=>{
+  let ok=true;
+  try{await navigator.clipboard.writeText(report)}
+  catch(e){
+    const t=document.createElement('textarea');t.value=report;document.body.append(t);t.select();
+    ok=document.execCommand('copy');t.remove();
+  }
+  $('copy').textContent=ok?'Расчёт скопирован':'Не удалось скопировать';
+  setTimeout(()=>$('copy').textContent='Скопировать расчёт',2000);
+});
+calc();
+})();
+</script>
+</body>
+</html>
